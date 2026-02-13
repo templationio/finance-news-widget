@@ -3,17 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Financial News Widget</title>
+    <title>Financial news widget</title>
     <style>
-        /* --- CSS VARIABLES & THEME CONFIG --- */
         :root {
-            /* Light Theme (Default) */
             --bg-body: #ffffff;
             --bg-card: #f9fafb;
             --text-main: #111827;
             --text-muted: #6b7280;
             --border-color: #e5e7eb;
-            --accent-color: #10b981; /* Green from reference */
+            --accent-color: #10b981;
             --accent-hover: #059669;
             --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -21,7 +19,6 @@
         }
 
         [data-theme="dark"] {
-            /* Dark Theme */
             --bg-body: #111111;
             --bg-card: #1f2937;
             --text-main: #f9fafb;
@@ -30,7 +27,6 @@
             --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
         }
 
-        /* --- GLOBAL RESET --- */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
         body {
@@ -44,7 +40,6 @@
             min-height: 100vh;
         }
 
-        /* --- HEADER SECTION --- */
         header {
             display: flex;
             justify-content: space-between;
@@ -83,7 +78,6 @@
 
         .update-indicator { color: var(--accent-color); font-weight: 600; }
 
-        /* --- CONTROLS --- */
         .controls {
             display: flex;
             align-items: center;
@@ -132,7 +126,6 @@
             border-color: var(--text-muted);
         }
 
-        /* --- NEWS GRID --- */
         .news-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -217,7 +210,6 @@
             margin-top: auto;
         }
 
-        /* --- FOOTER --- */
         footer {
             margin-top: 40px;
             text-align: center;
@@ -226,7 +218,6 @@
             padding-bottom: 20px;
         }
 
-        /* --- ANIMATIONS --- */
         @keyframes spin { 100% { transform: rotate(360deg); } }
         
         @media (max-width: 600px) {
@@ -266,11 +257,8 @@
     </footer>
 
     <script>
-        // --- CONFIGURATION ---
         const REFRESH_HOUR = 0; // 00:00 AM
         
-        // --- MOCK DATA (To Ensure Visual Fidelity without API Keys) ---
-        // В реальном проекте заменить этот массив на fetch-запрос к API
         const MOCK_NEWS = [
             {
                 source: "Financial Times",
@@ -301,13 +289,11 @@
             }
         ];
 
-        // --- STATE MANAGEMENT ---
         const state = {
             theme: localStorage.getItem('widgetTheme') || 'dark', // Default to Dark as per ref
             lastUpdate: localStorage.getItem('lastUpdate') || null
         };
 
-        // --- DOM ELEMENTS ---
         const themeBtn = document.getElementById('themeBtn');
         const refreshBtn = document.getElementById('refreshBtn');
         const newsContainer = document.getElementById('newsContainer');
@@ -315,7 +301,6 @@
         const sunIcon = document.getElementById('sun-icon');
         const lastUpdatedLabel = document.getElementById('last-updated');
 
-        // --- FUNCTIONS ---
 
         function init() {
             applyTheme(state.theme);
@@ -354,7 +339,6 @@
             const now = new Date();
             const last = state.lastUpdate ? new Date(state.lastUpdate) : new Date(0);
             
-            // Если наступил новый день и текущее время больше 00:00
             if (now.getDate() !== last.getDate() && now.getHours() >= REFRESH_HOUR) {
                 console.log("Auto-updating news...");
                 loadNews();
@@ -367,16 +351,13 @@
             svg.classList.add('spin');
             refreshBtn.disabled = true;
 
-            // SIMULATION OF NETWORK REQUEST (1.5s delay)
-            // Здесь в будущем будет реальный fetch запрос
+
             await new Promise(r => setTimeout(r, 1500));
 
-            // Randomize order slightly to simulate "new" news for the demo
             const shuffled = [...MOCK_NEWS].sort(() => 0.5 - Math.random());
             renderNews(shuffled);
             updateTimeLabel();
 
-            // Animation end
             svg.classList.remove('spin');
             refreshBtn.disabled = false;
         }
@@ -409,11 +390,9 @@
             });
         }
 
-        // --- EVENT LISTENERS ---
         themeBtn.addEventListener('click', toggleTheme);
         refreshBtn.addEventListener('click', loadNews);
 
-        // --- START ---
         init();
 
     </script>
